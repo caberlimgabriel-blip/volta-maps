@@ -1,0 +1,311 @@
+{
+ "format": 1,
+ "maps": [
+  {
+   "id": "campinas",
+   "name": "Campinas e São Paulo",
+   "area": "SP",
+   "bbox": [
+    -48.0,
+    -23.8,
+    -46.1,
+    -22.0
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/campinas-202612231450.vpack.z",
+   "downloadBytes": 43513238,
+   "installedBytes": 86591968,
+   "sha256": "62e0ccf92e8966f20c2051e929ec1196a18b828a7122d4c2179fcda6a2466949"
+  },
+  {
+   "id": "vale-do-paraiba",
+   "name": "Vale do Paraíba e Mantiqueira",
+   "area": "SP",
+   "bbox": [
+    -46.4,
+    -23.9,
+    -44.6,
+    -22.3
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/vale-do-paraiba-202612231450.vpack.z",
+   "downloadBytes": 12066668,
+   "installedBytes": 22561208,
+   "sha256": "8093a5f216f364b1a730f3a4e240fc35008dc4099c65739b40185e32ae2e0b52"
+  },
+  {
+   "id": "baixada-santista",
+   "name": "Baixada Santista",
+   "area": "SP",
+   "bbox": [
+    -47.4,
+    -24.6,
+    -45.6,
+    -23.3
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/baixada-santista-202612231450.vpack.z",
+   "downloadBytes": 22898487,
+   "installedBytes": 46075664,
+   "sha256": "58024172252fa2ed02a0552ce2ecdbb37ac3dbc845d67029a879be5901ca94ab"
+  },
+  {
+   "id": "ribeirao-preto",
+   "name": "Ribeirão Preto e São Carlos",
+   "area": "SP",
+   "bbox": [
+    -48.8,
+    -22.3,
+    -47.0,
+    -20.6
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/ribeirao-preto-202612231450.vpack.z",
+   "downloadBytes": 12085328,
+   "installedBytes": 24442456,
+   "sha256": "fe3ad6b1267bc910775c01cacfa53732379c137ca9829cacadd9e6984e1a6c8a"
+  },
+  {
+   "id": "rio-de-janeiro",
+   "name": "Rio de Janeiro e Petrópolis",
+   "area": "RJ",
+   "bbox": [
+    -44.2,
+    -23.2,
+    -42.2,
+    -22.0
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/rio-de-janeiro-202612231450.vpack.z",
+   "downloadBytes": 17218432,
+   "installedBytes": 33990552,
+   "sha256": "a5a6fa10398dea5d8e3c7d3305b2ab062be5570334be900538809d1acc9ca10a"
+  },
+  {
+   "id": "belo-horizonte",
+   "name": "Belo Horizonte",
+   "area": "MG",
+   "bbox": [
+    -44.9,
+    -20.8,
+    -43.0,
+    -19.1
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/belo-horizonte-202612231450.vpack.z",
+   "downloadBytes": 16412937,
+   "installedBytes": 30856064,
+   "sha256": "a42079f3a27ba0df98281960f7b09b3542591ce53f3f5a13962fa196566f700e"
+  },
+  {
+   "id": "vitoria",
+   "name": "Vitória e montanhas capixabas",
+   "area": "ES",
+   "bbox": [
+    -41.4,
+    -21.0,
+    -39.8,
+    -19.5
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/vitoria-202612231450.vpack.z",
+   "downloadBytes": 8000137,
+   "installedBytes": 14754592,
+   "sha256": "6988baac9ccf4714e800e60d82ee2d95cf60f2f10d52f86ec970f61ac7c5327d"
+  },
+  {
+   "id": "curitiba",
+   "name": "Curitiba",
+   "area": "PR",
+   "bbox": [
+    -50.2,
+    -26.2,
+    -48.4,
+    -24.7
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/curitiba-202612231450.vpack.z",
+   "downloadBytes": 10311715,
+   "installedBytes": 19917096,
+   "sha256": "ca2048caf009bc2ce0276d6ea262bc312deb2d9b91c02fba1e9804e347497a72"
+  },
+  {
+   "id": "londrina",
+   "name": "Londrina e Maringá",
+   "area": "PR",
+   "bbox": [
+    -52.3,
+    -24.2,
+    -50.4,
+    -22.6
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/londrina-202612231450.vpack.z",
+   "downloadBytes": 10603747,
+   "installedBytes": 20752784,
+   "sha256": "30837ad257a60cce9d06facd8ed4cc8084f6e3ed8a0dbea55eebce1493822619"
+  },
+  {
+   "id": "florianopolis",
+   "name": "Florianópolis e Vale do Itajaí",
+   "area": "SC",
+   "bbox": [
+    -49.8,
+    -28.3,
+    -48.2,
+    -26.4
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/florianopolis-202612231450.vpack.z",
+   "downloadBytes": 11092868,
+   "installedBytes": 20536112,
+   "sha256": "abe58d69db48b8a0cef5fa18b62b1946cb71abb646c591f23f8d0450b3fd5d8e"
+  },
+  {
+   "id": "porto-alegre",
+   "name": "Porto Alegre e Serra Gaúcha",
+   "area": "RS",
+   "bbox": [
+    -52.1,
+    -30.7,
+    -50.2,
+    -28.8
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/porto-alegre-202612231450.vpack.z",
+   "downloadBytes": 15769760,
+   "installedBytes": 30288368,
+   "sha256": "36a60cdb48635934d40899380c8ed908ba308298ae9b0455f9a98247b4dc7231"
+  },
+  {
+   "id": "brasilia",
+   "name": "Brasília",
+   "area": "DF",
+   "bbox": [
+    -48.8,
+    -16.6,
+    -46.9,
+    -15.0
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/brasilia-202612231450.vpack.z",
+   "downloadBytes": 10838548,
+   "installedBytes": 21721744,
+   "sha256": "406c654098431dba615e8985d442304a340f814b7e7a432903d2240bfffc8125"
+  },
+  {
+   "id": "goiania",
+   "name": "Goiânia",
+   "area": "GO",
+   "bbox": [
+    -50.2,
+    -17.5,
+    -48.4,
+    -15.9
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/goiania-202612231450.vpack.z",
+   "downloadBytes": 10363172,
+   "installedBytes": 20680040,
+   "sha256": "e5c1775a1a205a62583616232f2b0ca5f6a0383d2108bd8856e1bf57802cd380"
+  },
+  {
+   "id": "campo-grande",
+   "name": "Campo Grande",
+   "area": "MS",
+   "bbox": [
+    -55.6,
+    -21.4,
+    -53.7,
+    -19.6
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/campo-grande-202612231450.vpack.z",
+   "downloadBytes": 3066456,
+   "installedBytes": 6417632,
+   "sha256": "70d35ca791dc49fc3809f1826cf4abc2c552b8cc9a5cf0b57d1ebd5a7266e759"
+  },
+  {
+   "id": "salvador",
+   "name": "Salvador",
+   "area": "BA",
+   "bbox": [
+    -39.4,
+    -13.4,
+    -37.6,
+    -11.9
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/salvador-202612231450.vpack.z",
+   "downloadBytes": 9377373,
+   "installedBytes": 18587728,
+   "sha256": "db9689861c97b42773a51a03ca413ed745b0ed1ebeddf2cd5efc11256f4ba713"
+  },
+  {
+   "id": "recife",
+   "name": "Recife e João Pessoa",
+   "area": "PE, PB",
+   "bbox": [
+    -36.2,
+    -8.9,
+    -34.7,
+    -6.8
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/recife-202612231450.vpack.z",
+   "downloadBytes": 20102084,
+   "installedBytes": 39209920,
+   "sha256": "418b65bc581afb1d00a98bab313617c3b58f435e04088e164317dfeb2ea767f8"
+  },
+  {
+   "id": "fortaleza",
+   "name": "Fortaleza",
+   "area": "CE",
+   "bbox": [
+    -39.5,
+    -4.7,
+    -37.8,
+    -3.2
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/fortaleza-202612231450.vpack.z",
+   "downloadBytes": 8822865,
+   "installedBytes": 18039496,
+   "sha256": "8765daca5eff8390818988bf0bb118a414b0da47eebcb6d3fe0bee93b1ea88ce"
+  },
+  {
+   "id": "shanghai",
+   "name": "Shanghai",
+   "area": "China",
+   "bbox": [
+    120.6,
+    30.5,
+    122.1,
+    31.95
+   ],
+   "version": "202612231450",
+   "packFormat": 1,
+   "url": "https://github.com/caberlimgabriel-blip/volta-maps/releases/download/maps/shanghai-202612231450.vpack.z",
+   "downloadBytes": 13405630,
+   "installedBytes": 29112088,
+   "sha256": "1415d7ae2344bc2ab556561588f729e52f72bb14d598a7b5d00cb2ce0d7c2ec6"
+  }
+ ]
+}
