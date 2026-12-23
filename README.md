@@ -8,7 +8,8 @@ elevation of one region, ready for finding loops on the phone without a server.
 
 1. Edit [`regions.json`](regions.json). `bbox` is west, south, east, north in degrees. A loop reaches up to half
    its length from the start, so leave that margin around the places people ride from. About 2° by 2° works well.
-2. In the Actions tab, open **Publish maps** and choose **Run workflow**. The region appears in the app when it ends.
+   Add `"chinaOffset": true` for regions in mainland China, where the base map of the phone is drawn shifted.
+2. Commit to `main`. **Publish maps** starts by itself and the region appears in the app when it ends.
 
 The workflow also runs on the 25th of every month, to pick up new road data. GitHub pauses schedules after 60 days
 without commits; the workflow commits `catalog.json` on every run, which keeps it going.

@@ -16,5 +16,5 @@
   {"id": "salvador", "name": "Salvador", "area": "BA", "bbox": [-39.4, -13.4, -37.6, -11.9]},
   {"id": "recife", "name": "Recife e João Pessoa", "area": "PE, PB", "bbox": [-36.2, -8.9, -34.7, -6.8]},
   {"id": "fortaleza", "name": "Fortaleza", "area": "CE", "bbox": [-39.5, -4.7, -37.8, -3.2]},
-  {"id": "shanghai", "name": "Shanghai", "area": "China", "bbox": [120.6, 30.5, 122.1, 31.95]}
+  {"id": "shanghai", "name": "Shanghai", "area": "China", "bbox": [120.6, 30.5, 122.1, 31.95], "chinaOffset": true}
 ]

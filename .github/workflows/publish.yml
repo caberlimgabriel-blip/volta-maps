@@ -47,6 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog.json
           git commit -m "Update the map catalog"
+          git pull --rebase
           git push
       # Keep the previous version too: a phone may still be downloading it.
       - name: Remove old packs
