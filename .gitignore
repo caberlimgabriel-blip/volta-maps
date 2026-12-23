@@ -1,0 +1,6 @@
+__pycache__/
+*.npz
+*.vpack
+*.z
+/dist/
+.venv/

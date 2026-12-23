@@ -1,0 +1,5 @@
+numpy
+pyarrow
+scipy
+shapely>=2
+osmium

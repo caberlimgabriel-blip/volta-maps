@@ -1,0 +1,56 @@
+name: Publish maps
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 25 * *"
+  push:
+    branches: [main]
+    paths: [regions.json, "tools/**", ".github/workflows/publish.yml"]
+
+permissions:
+  contents: write
+
+concurrency: publish-maps
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: python3 -m pip install -r tools/requirements.txt
+      - name: Find signed bike routes
+        run: python3 tools/extract_bike_routes.py --out bike-routes.npz
+      - name: Build the packs
+        run: >
+          python3 tools/build_catalog.py --bike-routes bike-routes.npz --out dist
+          --base-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/maps"
+      - name: Upload the packs
+        run: |
+          gh release view maps > /dev/null 2>&1 || gh release create maps --title "Map packs" \
+            --notes "Downloaded by the Volta app. Data © OpenStreetMap contributors, Overture Maps Foundation, under the ODbL."
+          gh release upload maps dist/*.vpack.z
+      # The app follows catalog.json, so it changes only once every pack is in place.
+      - name: Publish the catalog
+        run: |
+          cp catalog.json previous.json 2>/dev/null || echo '{"maps": []}' > previous.json
+          cp dist/catalog.json catalog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "Update the map catalog"
+          git push
+      # Keep the previous version too: a phone may still be downloading it.
+      - name: Remove old packs
+        run: |
+          jq -r '.maps[].url | split("/") | last' catalog.json previous.json | sort > keep.txt
+          gh release view maps --json assets --jq '.assets[].name' | sort | comm -23 - keep.txt |
+            while read -r name; do gh release delete-asset maps "$name" --yes; done

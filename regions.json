@@ -1,0 +1,20 @@
+[
+  {"id": "campinas", "name": "Campinas e São Paulo", "area": "SP", "bbox": [-48.0, -23.8, -46.1, -22.0]},
+  {"id": "vale-do-paraiba", "name": "Vale do Paraíba e Mantiqueira", "area": "SP", "bbox": [-46.4, -23.9, -44.6, -22.3]},
+  {"id": "baixada-santista", "name": "Baixada Santista", "area": "SP", "bbox": [-47.4, -24.6, -45.6, -23.3]},
+  {"id": "ribeirao-preto", "name": "Ribeirão Preto e São Carlos", "area": "SP", "bbox": [-48.8, -22.3, -47.0, -20.6]},
+  {"id": "rio-de-janeiro", "name": "Rio de Janeiro e Petrópolis", "area": "RJ", "bbox": [-44.2, -23.2, -42.2, -22.0]},
+  {"id": "belo-horizonte", "name": "Belo Horizonte", "area": "MG", "bbox": [-44.9, -20.8, -43.0, -19.1]},
+  {"id": "vitoria", "name": "Vitória e montanhas capixabas", "area": "ES", "bbox": [-41.4, -21.0, -39.8, -19.5]},
+  {"id": "curitiba", "name": "Curitiba", "area": "PR", "bbox": [-50.2, -26.2, -48.4, -24.7]},
+  {"id": "londrina", "name": "Londrina e Maringá", "area": "PR", "bbox": [-52.3, -24.2, -50.4, -22.6]},
+  {"id": "florianopolis", "name": "Florianópolis e Vale do Itajaí", "area": "SC", "bbox": [-49.8, -28.3, -48.2, -26.4]},
+  {"id": "porto-alegre", "name": "Porto Alegre e Serra Gaúcha", "area": "RS", "bbox": [-52.1, -30.7, -50.2, -28.8]},
+  {"id": "brasilia", "name": "Brasília", "area": "DF", "bbox": [-48.8, -16.6, -46.9, -15.0]},
+  {"id": "goiania", "name": "Goiânia", "area": "GO", "bbox": [-50.2, -17.5, -48.4, -15.9]},
+  {"id": "campo-grande", "name": "Campo Grande", "area": "MS", "bbox": [-55.6, -21.4, -53.7, -19.6]},
+  {"id": "salvador", "name": "Salvador", "area": "BA", "bbox": [-39.4, -13.4, -37.6, -11.9]},
+  {"id": "recife", "name": "Recife e João Pessoa", "area": "PE, PB", "bbox": [-36.2, -8.9, -34.7, -6.8]},
+  {"id": "fortaleza", "name": "Fortaleza", "area": "CE", "bbox": [-39.5, -4.7, -37.8, -3.2]},
+  {"id": "shanghai", "name": "Shanghai", "area": "China", "bbox": [120.6, 30.5, 122.1, 31.95]}
+]
