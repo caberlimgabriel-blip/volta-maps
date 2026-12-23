@@ -22,11 +22,25 @@ Sections follow in this order. The first starts at byte 60. After each section, 
 
 Shapes are simplified to about 3 m and have a point at least every 60 m or so.
 
+## Support stops (optional)
+
+Packs made since December 2026 end with one more part, right after the padding of the last section. Older
+engines ignore it, and newer ones accept packs without it, so the version stays 1.
+
+It starts with the magic `STOP`, then `u32` number of stops S and `u32` bytes of names. Then S records of 16 bytes:
+`i32` latitude and longitude (microdegrees), `u32` start of the name, `u8` kind, `u8` bytes in the name, `u16` zero.
+The UTF-8 names follow.
+
+Kinds: 1 fuel station, 2 market, 3 bakery or café, 4 restaurant, 5 water tap, 6 bike shop.
+A place needs a confidence of 0.6 or more in Overture to get in.
+
 ## Sources and licences
 
 - Roads: Overture Maps transportation theme, derived from OpenStreetMap, under the ODbL. The app must
   show "© OpenStreetMap contributors, Overture Maps Foundation", and packs shared with others stay under the ODbL.
 - Signed bike routes: `route=bicycle` relations from the OpenStreetMap planet file, ODbL. Coverage depends on local mappers.
+- Support stops: Overture Maps places theme (Meta, Microsoft, Foursquare and others, under CDLA Permissive 2.0 or
+  Apache 2.0), and water taps from OpenStreetMap (ODbL).
 - Elevation: Terrain Tiles on AWS (SRTM and other sources). Credit the sources listed in its documentation.
 
 ## Not in version 1

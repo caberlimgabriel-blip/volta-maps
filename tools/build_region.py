@@ -3,6 +3,7 @@
 
 Roads:     Overture Maps transportation theme (derived from OpenStreetMap, ODbL)
 Elevation: Terrain Tiles on AWS, skadi format (SRTM and others, about 30 m)
+Stops:     Overture Maps places theme, and water taps from its base theme (OpenStreetMap)
 
 Usage:
     python3 -m pip install -r tools/requirements.txt
@@ -44,6 +45,19 @@ SURFACES = {None: 0, "unknown": 0, "paved": 1, "metal": 1, "paving_stones": 2}
 UNPAVED = 3
 
 FORWARD, BACKWARD, BIKE_ROUTE = 1, 2, 4
+
+# Kinds of support stop, mirrored by SupportStop.Kind in the app's engine.
+FUEL, MARKET, CAFE, FOOD, WATER, BIKE = 1, 2, 3, 4, 5, 6
+# Matched against every level of a place's category, most specific level first.
+STOP_KINDS = {
+    "fueling_station": FUEL,
+    "grocery_store": MARKET, "convenience_store": MARKET,
+    "bakery": CAFE, "coffee_shop": CAFE, "cafe": CAFE,
+    "cafeteria": FOOD, "fast_food_restaurant": FOOD, "sandwich_shop": FOOD, "diner": FOOD, "restaurant": FOOD,
+    "bike_store": BIKE, "bike_repair_maintenance": BIKE,
+}
+# Overture's own estimate (0 to 1) that a place exists.
+MIN_CONFIDENCE = 0.6
 MAX_POINT_GAP_M = 60.0
 
 
@@ -55,7 +69,7 @@ def latest_release(s3):
 def load_segments(bbox, cache):
     if cache and os.path.exists(cache):
         table = pq.read_table(cache)
-        return table, (table.schema.metadata or {}).get(b"overture_release", b"cached").decode()
+        return table, table.schema.metadata[b"overture_release"].decode()
     x0, y0, x1, y1 = bbox
     s3 = fs.S3FileSystem(anonymous=True, region="us-west-2")
     release = latest_release(s3)
@@ -71,6 +85,56 @@ def load_segments(bbox, cache):
     if cache:
         pq.write_table(table, cache, compression="zstd")
     return table, release
+
+
+def load_stops(bbox, release):
+    """Places where a rider can buy food, find water or get help: rows of (kind, lon, lat, name)."""
+    x0, y0, x1, y1 = bbox
+    s3 = fs.S3FileSystem(anonymous=True, region="us-west-2")
+
+    def read(theme, extra, columns):
+        data = ds.dataset(f"{OVERTURE_BUCKET}/release/{release}/{theme}/", filesystem=s3, format="parquet")
+        inside = ((pc.field("bbox", "xmin") >= x0) & (pc.field("bbox", "xmin") <= x1)
+                  & (pc.field("bbox", "ymin") >= y0) & (pc.field("bbox", "ymin") <= y1))
+        return data.to_table(filter=inside & extra, columns=["geometry", "names", *columns]).to_pylist()
+
+    found = []
+    for place in read("theme=places/type=place", pc.field("confidence") >= MIN_CONFIDENCE,
+                      ["taxonomy", "operating_status", "confidence"]):
+        if "closed" in (place["operating_status"] or ""):
+            continue
+        levels = reversed((place["taxonomy"] or {}).get("hierarchy") or [])
+        kind = next((STOP_KINDS[level] for level in levels if level in STOP_KINDS), None)
+        if kind:
+            found.append((kind, place["confidence"], place))
+    for tap in read("theme=base/type=infrastructure", pc.field("class").isin(["drinking_water", "water_point"]), []):
+        found.append((WATER, 1.0, tap))
+
+    # Several sources list the same shop, so keep the surest one of each kind within about 50 m.
+    found.sort(key=lambda f: -f[1])
+    stops, taken = [], set()
+    for kind, _, place in found:
+        point = shapely.from_wkb(place["geometry"]).centroid
+        row, column = round(point.y / 0.0005), round(point.x / 0.0005)
+        name = ((place["names"] or {}).get("primary") or "").strip()
+        # A forecourt is wide. Shops can stand side by side.
+        reach = (-1, 0, 1) if kind in (FUEL, WATER) else (0,)
+        if any((kind, row + r, column + c) in taken for r in reach for c in reach):
+            continue
+        taken.add((kind, row, column))
+        stops.append((kind, point.x, point.y, name))
+    stops.sort(key=lambda s: s[2])
+    return stops
+
+
+def stops_section(stops):
+    """Optional last section. Engines that don't know it ignore what follows the shape heights."""
+    records, names = [], b""
+    for kind, lon, lat, name in stops:
+        text = name.encode()[:80].decode(errors="ignore").encode()
+        records.append(struct.pack("<iiIBBH", round(lat * 1e6), round(lon * 1e6), len(names), kind, len(text), 0))
+        names += text
+    return b"STOP" + struct.pack("<II", len(stops), len(names)) + b"".join(records) + names
 
 
 class Elevation:
@@ -231,6 +295,8 @@ def on_bike_route(table, seg, middle, path):
 def build(bbox, out, cache, dem_folder, bike_routes):
     table, release = load_segments(bbox, cache)
     print(f"{table.num_rows:,} road segments from Overture {release}")
+    stops = load_stops(bbox, release)
+    print(f"{len(stops):,} support stops")
     xy, seg, v0, v1, a, b, middle = split_at_connectors(table)
     road, surface, speed, direction = edge_attributes(table, seg, middle)
     signed = on_bike_route(table, seg, middle, bike_routes)
@@ -300,6 +366,7 @@ def build(bbox, out, cache, dem_folder, bike_routes):
         for s in sections:
             f.write(s.tobytes())
             f.write(b"\0" * (-f.tell() % 8))
+        f.write(stops_section(stops))
     print(f"{len(used):,} nodes, {len(a):,} edges, {len(owner):,} shape points, "
           f"{length.sum() / 1000:,.0f} km ({length[signed].sum() / 1000:,.0f} km on bike routes), {os.path.getsize(out) / 1e6:.1f} MB -> {out}")
 
